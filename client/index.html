@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App - Data Structures Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen active">
+            <div class="login-box">
+                <h1>💬 Chat Application</h1>
+                <p class="subtitle">Built with Custom Data Structures</p>
+                <div class="data-structures-info">
+                    <h3>🔧 Using:</h3>
+                    <ul>
+                        <li>📋 <strong>Arrays</strong> - Base storage</li>
+                        <li>📚 <strong>Stack</strong> - Recent messages cache</li>
+                        <li>🔗 <strong>Linked List</strong> - Message history</li>
+                        <li>🗺️ <strong>HashMap</strong> - User sessions & indexing</li>
+                        <li>📦 <strong>HashSet</strong> - Online users tracking</li>
+                    </ul>
+                </div>
+                <input 
+                    type="text" 
+                    id="usernameInput" 
+                    placeholder="Enter your username..." 
+                    maxlength="20"
+                    autocomplete="off"
+                />
+                <button id="joinBtn" class="btn-primary">Join Chat</button>
+            </div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div id="chatScreen" class="screen">
+            <div class="chat-container">
+                <!-- Header -->
+                <div class="chat-header">
+                    <div class="header-left">
+                        <h2>💬 Chat Room</h2>
+                        <span id="userWelcome" class="user-welcome"></span>
+                    </div>
+                    <div class="header-right">
+                        <button id="statsBtn" class="btn-icon" title="View Stats">📊</button>
+                        <button id="logoutBtn" class="btn-secondary">Logout</button>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="chat-content">
+                    <!-- Sidebar -->
+                    <div class="sidebar">
+                        <h3>👥 Online Users (<span id="onlineCount">0</span>)</h3>
+                        <div id="onlineUsers" class="online-users-list"></div>
+                        
+                        <div class="stats-section">
+                            <h3>📊 Server Stats</h3>
+                            <div id="statsDisplay" class="stats-display">
+                                <div class="stat-item">
+                                    <span class="stat-label">Messages:</span>
+                                    <span id="totalMessages">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Active Users:</span>
+                                    <span id="activeUsers">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Stack Size:</span>
+                                    <span id="stackSize">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div class="messages-container">
+                        <div id="messagesArea" class="messages-area"></div>
+                        <div id="typingIndicator" class="typing-indicator"></div>
+                        
+                        <!-- Input Area -->
+                        <div class="input-area">
+                            <input 
+                                type="text" 
+                                id="messageInput" 
+                                placeholder="Type your message..." 
+                                autocomplete="off"
+                            />
+                            <button id="sendBtn" class="btn-primary">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Modal -->
+        <div id="statsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📊 Data Structures Statistics</h2>
+                    <button id="closeModal" class="close-btn">&times;</button>
+                </div>
+                <div id="modalStats" class="modal-body">
+                    <!-- Stats will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div id="connectionStatus" class="connection-status"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
